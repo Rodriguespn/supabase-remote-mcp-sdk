@@ -1,0 +1,12 @@
+{
+  "name": "supabase-remote-mcp-sdk-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -w --filter @supabase-remote-mcp/sdk run build",
+    "test": "pnpm -w --filter @supabase-remote-mcp/sdk run test"
+  }
+}

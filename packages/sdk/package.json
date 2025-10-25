@@ -1,0 +1,29 @@
+{
+  "name": "@supabase-remote-mcp/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev:test": "vitest",
+    "clean": "rimraf dist"
+  },
+  "bin": {
+    "supabase-mcp-remote": "dist/cli/index.js"
+  },
+  "dependencies": {
+    "hono": "^4.6.4",
+    "mcp-lite": "^0.8.0",
+    "picocolors": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "rimraf": "^5.0.7",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.1"
+  }
+}
