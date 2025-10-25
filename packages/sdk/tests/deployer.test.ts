@@ -38,6 +38,8 @@ describe("generateSupabaseFunction", () => {
       const index = readFileSync(join(fnDir, "index.ts"), "utf-8");
       expect(index).toContain("app.route(\"/mcp-server\"");
       expect(index).toContain("mcpApp.all(\"/mcp\"");
+  expect(index).toContain("InMemorySessionAdapter");
+  expect(index).toContain("clientRequestAdapter");
 
       const deno = JSON.parse(readFileSync(join(fnDir, "deno.json"), "utf-8"));
       expect(deno.imports["hono"]).toBeTruthy();

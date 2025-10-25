@@ -38,11 +38,17 @@ export function generateSupabaseFunction(options: DeployOptions): string {
 /// <reference types="https://esm.sh/@supabase/functions-js/src/edge-runtime.d.ts" />
 
 import { Hono } from "hono";
-import { StreamableHttpTransport } from "mcp-lite";
+import { StreamableHttpTransport, InMemorySessionAdapter, InMemoryClientRequestAdapter } from "mcp-lite";
 import server from "./server.ts";
 
 // Create HTTP transport and bind the user's MCP server
-const transport = new StreamableHttpTransport();
+// Includes in-memory adapters for sessions and client-requests to enable
+// features like elicitation during local development.
+// Note: For production, implement distributed adapters.
+const transport = new StreamableHttpTransport({
+  sessionAdapter: new InMemorySessionAdapter({ maxEventBufferSize: 100 }),
+  clientRequestAdapter: new InMemoryClientRequestAdapter({ defaultTimeoutMs: 30000 }),
+});
 const httpHandler = transport.bind(server);
 
 // Root Hono app, mount the MCP sub-app at /${functionName}
